@@ -20,14 +20,14 @@ class User(Base):
     )
 
     name: Mapped[str] = mapped_column(
-        String,
-        nullable=False
+    String(100),
+    nullable=False
     )
 
     email: Mapped[str] = mapped_column(
-        String,
-        unique=True,
-        nullable=False
+    String(255),
+    unique=True,
+    nullable=False
     )
 
     password_hash: Mapped[str] = mapped_column(

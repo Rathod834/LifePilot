@@ -42,13 +42,13 @@ class Task(Base):
 
     user_id: Mapped[uuid.UUID] = mapped_column(
         UUID(as_uuid=True),
-        ForeignKey("users.id"),
+        ForeignKey("users.id", ondelete="CASCADE"),
         nullable=False
     )
 
     title: Mapped[str] = mapped_column(
-        String,
-        nullable=False
+    String(200),
+    nullable=False
     )
 
     description: Mapped[str | None] = mapped_column(
@@ -57,15 +57,15 @@ class Task(Base):
     )
 
     priority: Mapped[str | None] = mapped_column(
-        String,
-        server_default="medium",
-        nullable=True
+    String(20),
+    server_default="medium",
+    nullable=True
     )
 
     status: Mapped[str | None] = mapped_column(
-        String,
-        server_default="pending",
-        nullable=True
+    String(20),
+    server_default="pending",
+    nullable=True
     )
 
     due_date: Mapped[datetime | None] = mapped_column(
