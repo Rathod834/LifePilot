@@ -5,12 +5,18 @@ from sqlalchemy.orm import Session
 
 from app.core.config import settings
 from app.db.session import get_db
+from app.api.v1.auth import router as auth_router
 
 
 app = FastAPI(
     title=settings.APP_NAME,
     description="AI-powered everyday assistance platform",
     version="1.0.0"
+)
+
+app.include_router(
+    auth_router,
+    prefix="/api/v1"
 )
 
 
